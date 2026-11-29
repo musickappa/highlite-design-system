@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>「検索で上位」から「AIに推薦される」へ ― ChromeのLighthouseとCloudflareが同時に動いた"エージェント対応"という新基準</title>
+<style>
+  :root {
+    --text: #1f2430;
+    --muted: #6b7280;
+    --accent: #0f6b5c;
+    --bg: #fafaf8;
+    --card: #ffffff;
+    --border: #e5e3dc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+  }
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 48px 24px 64px;
+  }
+  h1 {
+    font-size: 1.6rem;
+    line-height: 1.5;
+    margin: 0 0 8px;
+    letter-spacing: 0.01em;
+  }
+  .meta {
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 20px;
+    margin-bottom: 32px;
+  }
+  h2 {
+    font-size: 1.2rem;
+    margin: 44px 0 12px;
+    padding-left: 12px;
+    border-left: 4px solid var(--accent);
+    line-height: 1.5;
+  }
+  .summary {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin: 24px 0;
+  }
+  .summary h2 {
+    margin: 0 0 8px;
+    padding-left: 0;
+    border-left: none;
+    font-size: 1.05rem;
+    color: var(--accent);
+  }
+  .summary ol { margin: 0; padding-left: 1.3em; }
+  .summary li { margin-bottom: 6px; }
+  a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  strong { font-weight: 700; }
+  ul, ol { padding-left: 1.4em; }
+  li { margin-bottom: 6px; }
+  p { margin: 14px 0; }
+  footer {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 24px 40px;
+    color: var(--muted);
+    font-size: 0.8rem;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>「検索で上位」から「AIに推薦される」へ ― ChromeのLighthouseとCloudflareが同時に動いた"エージェント対応"という新基準</h1>
+  <p class="meta">
+    Highliteトレンド記事 #134 | 2026-11-30 | テーマ: Webデザイン最新手法・UI/UXトレンド<br>
+    ソース: <a href="https://developer.chrome.com/blog/agent-ready-toolkit" target="_blank" rel="noopener">Chrome for Developers「A developer toolkit to make your website agent-ready」</a> /
+    <a href="https://developer.chrome.com/docs/lighthouse/agentic-browsing/scoring" target="_blank" rel="noopener">Chrome「Lighthouse agentic browsing scoring」</a> /
+    <a href="https://developer.chrome.com/blog/new-in-devtools-december-2026" target="_blank" rel="noopener">Chrome「New in DevTools - December 2026」</a> /
+    <a href="https://developer.chrome.com/blog/ai-webmcp-origin-trial" target="_blank" rel="noopener">Chrome「AI: WebMCP origin trial」</a> /
+    <a href="https://blog.cloudflare.com/aeo/" target="_blank" rel="noopener">Cloudflare Blog「From ranking to recommended: get your site ready to thrive in the age of AI agents」</a> /
+    <a href="https://atmarkit.itmedia.co.jp/ait/spv/2606/03/news057.html" target="_blank" rel="noopener">@IT「無料でWebサイトの『AIエージェント対応度』を評価 Cloudflareが新ツール公開」</a> /
+    <a href="https://dev.classmethod.jp/articles/lighthouse-agentic-browsing-mcp-audit/" target="_blank" rel="noopener">Classmethod「ChromeのLighthouseにAgentic Browsingカテゴリが追加されたのでchrome-devtools-mcpから動かして中身を見てみる」</a>
+    + Web横断調査(直近30日中心)
+  </p>
+
+  <div class="summary">
+    <h2>結論サマリー(3行)</h2>
+    <ol>
+      <li>Googleは2026年6月、Webサイトの監査ツール「Lighthouse」に新カテゴリ「Agentic Browsing(エージェントによる閲覧)」を追加。AIエージェントがサイトを正しく操作できるかを測る指標が、SEO・パフォーマンスと並ぶ"第4の評価軸"になりつつある。</li>
+      <li>同時期にCloudflareもダッシュボードに「Agent Readiness」と「AEO(Answer Engine Optimization)」機能を追加。Cloudflare Radarの調査では、robots.txtを設置するサイトは<strong>78%</strong>とほぼ標準化している一方、AIエージェント向けのMarkdown配信に対応するサイトはわずか<strong>3.9%</strong>にとどまる。</li>
+      <li>新カテゴリはまだ0〜100点の確定スコアではなく「合否シグナル」の段階。だが"検索で上位表示される"から"AIに推薦される"への物差しの移行は既に始まっており、先に対応したサイトほど今後のAI経由流入で優位に立てる。</li>
+    </ol>
+  </div>
+
+  <h2>1. Lighthouseに「Agentic Browsing」カテゴリが登場</h2>
+  <p>Chrome for Developersは2026年6月22日、サイトをAIエージェント対応にするための開発者向けツールキットを公開し、サイト診断ツール「Lighthouse」にAgentic Browsing(エージェントによる閲覧)という新カテゴリが加わったことを明らかにした。Chrome 150以降で利用可能で、ARIA構造の整合性やCumulative Layout Shift(レイアウトのずれ)、そしてサイトがWebMCP(ブラウザ標準で検討中のエージェント向けツール呼び出し仕様)やllms.txtに対応しているかをまとめて点検できる。</p>
+  <p>公式ドキュメントが明記する通り、現時点では他カテゴリのような加重平均の0〜100点スコアは存在せず、「合格したチェック項目の割合」を示す情報提供段階にとどまる。"エージェントWebの基準はまだ確立されていない"というのがGoogle自身の立場だ。</p>
+
+  <h2>2. 実際に動かすと見えてくる「採点のクセ」</h2>
+  <p>Classmethodのエンジニアが2026年11月、Claude Codeから「chrome-devtools-mcp」のLighthouse監査ツールを呼び出し、Chrome Developers公式ブログ自身のページを検証した結果が興味深い。Agentic Browsingの得点は<strong>43点(非公式の目安値)</strong>にとどまり、6つの監査項目のうちスコアに効くのは実質「agent-accessibility-tree(ARIAの整合性)」と「cumulative-layout-shift」の2項目だけだったという。WebMCPやllms.txt関連の項目は、そもそも実装していないサイトでは採点対象にすらならない。つまり現状は「エージェント対応の有無」よりも「既存のアクセシビリティ品質」がスコアを左右する段階にある。</p>
+
+  <h2>3. Cloudflareも同時に「推薦される」ための指標を用意</h2>
+  <p>Cloudflareも同時期にダッシュボードへ「Agent Readiness」を統合し、新たに「AEO(Answer Engine Optimization)」の診断を追加した。Diagnosticsタブは「エージェントがサイトを読み取れるか」という技術面を、AEOタブは「顧客がAIアシスタントに質問したとき、自社が競合より推薦されるか」という露出面を可視化する。@ITの報道によれば、改善提案にはCloudflareの設定画面へ直接遷移できる項目と、コーディングエージェント向けにコピーして使えるプロンプトの両方が付属する。</p>
+  <p>ただしCloudflare Radarの調査は厳しい現実も示す。robots.txtを設置するサイトは全体の<strong>78%</strong>とほぼ普遍的だが、その大半は従来の検索クローラー向けの記述であり、AIエージェント向けのMarkdownコンテンツ配信に対応するサイトはわずか<strong>3.9%</strong>。「クローラーは拒んでいないが、エージェントが実際に使える形にはなっていない」サイトが大多数という状況だ。</p>
+
+  <h2>4. WebMCP自体はまだ実験段階</h2>
+  <p>評価基準の土台となるWebMCPは、Chrome 149でOrigin Trial(試験公開)が始まったばかりの新仕様で、Chromeチームが2026年9月に出した利用枠拡大の申請では、ページ読み込みに占める登録率はまだ約<strong>0.51%</strong>にとどまると報告されている。基準そのものが固まりきっていない段階だからこそ、今から構造を整えておく先行者優位が働きやすい。</p>
+
+  <h2>Highliteへの示唆</h2>
+  <ol>
+    <li><strong>「エージェント対応診断」を新しい提案メニューにする</strong> ― Lighthouse Agentic BrowsingとCloudflare Agent Readiness/AEOは無料で実行でき、結果は具体的な改善プロンプト付きで出力される。中小企業の多くはこの存在すら知らないため、診断結果を見せるだけで"自社サイトが未対応だった"という気づきを生みやすく、提案の入口になる。</li>
+    <li><strong>ARIA構造とレイアウト安定性は"AI対応"より先に効く既存課題</strong> ― Classmethodの検証が示す通り、現状のスコアを左右するのは目新しいWebMCP対応ではなく、アクセシビリティとCLSという基本品質。Highliteが普段から提供している設計品質そのものが、そのまま"エージェント対応"のアピール材料になる。</li>
+    <li><strong>自社のrobots.txt運用を今のうちに見直す</strong> ― 社内運用ドキュメントが指摘する通り、brandri.jp・highlite.co.jpは現在クローラーを全拒否する設定のままで、この分野のSEO/AEO効果はゼロの状態にある。顧客に"エージェント対応"を提案する立場として、自社サイトの是正(t29)を優先的に片付けておく必要がある。</li>
+  </ol>
+</main>
+<footer>Highlite内部資料・非公開</footer>
+</body>
+</html>
